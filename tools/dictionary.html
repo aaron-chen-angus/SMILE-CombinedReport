@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SMILE Combined Report - wide CSV column dictionary</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/app.css">
+<style>body{min-width:0} main{padding:20px} td,th{font-size:12px}</style>
+<script src="../js/vendorLoader.js"></script>
+</head>
+<body>
+<main>
+<h1 style="color:var(--orange);font-size:20px">Wide CSV column dictionary</h1>
+<p class="muted">Enumerates every column of the combined wide CSV from the currently loaded data (spec 16 item 9). Add <code>?source=fixtures</code> to use the test fixtures. Copy the table into TECHNICAL_MANUAL.md when columns change.</p>
+<p><button class="btn" id="dl" type="button" disabled>Download dictionary CSV</button></p>
+<div id="sum" class="note">Loading&hellip;</div>
+<div id="out"></div>
+<h2 style="color:var(--cyan);font-size:14px;margin-top:24px">Complete case IDs</h2>
+<ol id="cases"></ol>
+</main>
+<script type="module">
+  import { loadConfig } from '../js/config.js';
+  import { setTimeZone } from '../js/util/time.js';
+  import { createSource } from '../js/data/sources/index.js';
+  import { buildDataset } from '../js/data/pipeline.js';
+  import { wideLayout, toCsv } from '../js/export/csv.js';
+  import { h, table, download } from '../js/util/dom.js';
+  import { caseHash } from '../js/router.js';
+  await window.__vendorReady;
+  const C = await loadConfig(new URL('../', location.href));
+  setTimeZone(C.app.timezone, C.app.assumedOffsetMinutes);
+  let mode = new URLSearchParams(location.search).get('source') || C.app.dataSource.mode, files = [];
+  if (mode === 'fixtures') { files = await Promise.all(['fa.csv', 'sessions.csv', 'parameters.csv', 'plr.csv', 'pd.csv'].map(async n => ({ name: n, text: await (await fetch('../tests/fixtures/' + n)).text() }))); mode = 'csvUpload'; }
+  const ds = buildDataset(await createSource(mode, C.app, C.sources, files).fetchAll(), { cfg: C.app, rules: C.rules, aliases: C.aliases, faRef: C.faRef });
+  const L = wideLayout(ds, ds.cases, C);
+  const blocks = [['key', 'Key block'], ['selection', 'Per-test selection'], ['FA', 'FA source columns'], ['SP', 'Speech sessions columns'], ['SPparams', 'Speech parameters (pivoted)'], ['PLR', 'PLR source columns'], ['PD', 'Pronator Drift source columns'], ['derived', 'Dashboard-derived']];
+  const src = { FA: ds.tables.FA.header, SP: ds.tables.SPS.header, PLR: ds.tables.PLR.header, PD: ds.tables.PD.header };
+  const rows = []; let i = 0;
+  for (const [k, label] of blocks) {
+    const n = L.parts[k];
+    for (let j = 0; j < n; j++, i++) {
+      const col = L.header[i];
+      const origin = ['FA', 'SP', 'PLR', 'PD'].includes(k) ? `${k === 'SP' ? 'sessions' : k} column "${src[k][j]}"` : k === 'SPparams' ? 'parameters tab (read task preferred)' : k === 'derived' ? 'computed by the dashboard' : 'matching / selection';
+      rows.push([i + 1, col, label, origin]);
+    }
+  }
+  document.getElementById('sum').textContent = `${L.header.length} columns = ${blocks.map(([k, l]) => `${l} ${L.parts[k]}`).join(' + ')}. ${ds.cases.length} complete cases.`;
+  document.getElementById('out').append(table(['#', 'Column', 'Block', 'Origin'], rows));
+  const dl = document.getElementById('dl'); dl.disabled = false;
+  dl.onclick = () => download('SMILE_wide_dictionary.csv', toCsv(['#', 'column', 'block', 'origin'], rows, C.app.csv), 'text/csv;charset=utf-8');
+  document.getElementById('cases').append(...ds.cases.map(c => h('li', null, h('a', { href: '../index.html' + (files.length ? '?source=fixtures' : '') + caseHash(c.combinedId), class: 'caseid' }, c.combinedId))));
+  document.title += ' - ready';
+</script>
+</body>
+</html>

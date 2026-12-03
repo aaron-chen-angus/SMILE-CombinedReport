@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SMILE PDF check</title>
+<style>body{font:14px/1.5 Consolas,monospace;background:#050810;color:#e8eaf0;padding:20px} a{color:#00e5ff} .ok{color:#00e676} .bad{color:#ff3333}</style>
+<script src="../js/vendorLoader.js"></script>
+</head>
+<body>
+<h1>PDF check (fixtures)</h1>
+<p>Builds the report for fixture cases, checks structure, and offers download links. Open with ?cases=BEN%20LIM,DEV%20KUMAR</p>
+<pre id="out">running...</pre>
+<div id="links"></div>
+<script type="module">
+  import { loadConfig } from '../js/config.js';
+  import { setTimeZone } from '../js/util/time.js';
+  import { createCsvUploadSource } from '../js/data/sources/csvUploadSource.js';
+  import { buildDataset } from '../js/data/pipeline.js';
+  import { buildReport, reportFilename } from '../js/export/pdf/report.js';
+  const out = document.getElementById('out');
+  const res = [];
+  try {
+    await window.__vendorReady;
+    const C = await loadConfig(new URL('../', location.href));
+    setTimeZone(C.app.timezone, C.app.assumedOffsetMinutes);
+    const names = ['fa.csv', 'sessions.csv', 'parameters.csv', 'plr.csv', 'pd.csv'];
+    const files = await Promise.all(names.map(async n => ({ name: n, text: await (await fetch('../tests/fixtures/' + n)).text() })));
+    const raw = await createCsvUploadSource(C.sources, files).fetchAll();
+    const ds = buildDataset(raw, { cfg: C.app, rules: C.rules, aliases: C.aliases, faRef: C.faRef });
+    const want = (new URLSearchParams(location.search).get('cases') || 'BEN LIM,DEV KUMAR,陈美玲').split(',');
+    const sections = ['Patient identification', 'Summary of findings', 'Facial Asymmetry', 'Speech Signal', 'Pupillary Light Reflex', 'Pronator Drift', 'Integrated interpretation', 'Data quality & provenance', 'Limitations & disclaimers', 'References', 'Sign-off'];
+    for (const w of want) {
+      const cs = ds.cases.find(c => c.displayName === w.trim().toUpperCase() || c.displayName === w.trim());
+      if (!cs) { res.push(`MISSING case ${w}`); continue; }
+      const t0 = performance.now();
+      const r = await buildReport(cs, ds, C, () => {}, { compress: false });
+      const ms = Math.round(performance.now() - t0);
+      const text = r.doc.output();
+      const count = s => text.split(s).length - 1;
+      const missing = sections.filter(s => !text.includes(s.replace('&', '&')));
+      const footer = count('(Research prototype \\226 not a diagnostic device)') || count('Research prototype');
+      const e995 = count('call 995');
+      const imgs = count('/Subtype /Image');
+      res.push(`${cs.combinedId}: pages=${r.pages} figures=${r.figures} tables=${r.tables} ms=${ms} images=${imgs} disclaimerHits=${footer} call995Hits=${e995} missingSections=${missing.join('|') || 'none'} PASS_FOOTER=${e995 >= r.pages}`);
+      if (new URLSearchParams(location.search).get('dump')) {
+        const pre = document.createElement('pre'); pre.className = 'b64'; pre.dataset.name = reportFilename(cs);
+        pre.textContent = 'B64START' + r.doc.output('datauristring').split(',')[1] + 'B64END'; document.body.appendChild(pre);
+      }
+      const blob = r.doc.output('blob');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = reportFilename(cs); a.textContent = 'Download ' + reportFilename(cs);
+      document.getElementById('links').append(a, document.createElement('br'));
+    }
+    out.textContent = 'PDFCHECK\n' + res.join('\n');
+  } catch (e) { out.textContent = 'PDFCHECK ERROR ' + e.message + '\n' + e.stack; }
+</script>
+</body>
+</html>
