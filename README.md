@@ -63,6 +63,10 @@ Set `dataSource.mode` in `config/app.config.json`, or override it per visit with
 | `csvUpload` | Offline: drop the 5 CSV exports (File → Download → CSV from each sheet tab) |
 | `rdsApi` | Stub for the future AWS RDS API |
 
+## Time-series and emotion graphs
+
+The emotion, pupil-trace and arm-over-time graphs need the source apps to write their detail to new tabs (`Emotions`, `Traces`, `TimeSeries`). Follow `phase0-patches/README.md` (FA, then PLR, then Pronator Drift). The `phase0-patches/` folder is for you to copy from; it does not need to be uploaded with this app.
+
 ## Merging name variants
 
 The app never merges names automatically. The Integrity view → Partial cases lists suggestions, for example `MDM RABIAH → RABIAH`. Click **Add alias** to copy a JSON line, paste it into `config/aliases.json` under `"aliases"`, and upload the file.

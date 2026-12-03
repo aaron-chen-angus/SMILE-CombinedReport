@@ -45,6 +45,17 @@ Phase 0 patch FA-1 (appended at the end): `X12_phase_json` (`{"P1":[neutral,happ
 ### 3.4 PD — sheet `1OOmyyNWHg40keKS8rl8SQt7aQxwX14MdXsYQGiEVStQ`, tab `Results` (71 columns)
 Intake, session, quality and analysis columns, then 20 fields per arm prefixed `Left ` / `Right ` (including `Supination→Pronation Trend` with the arrow character), then `Norm: Wrist Drift, Norm: Palm Rotation, Norm: Wrist Tremor Freq, Any Indicator Outside Range`. Patch PD-1 appends `Series JSON` (`{"hz":5,"t":[…],"L":{"drift":[],"palm":[],"elbow":[]},"R":{…},"onset":{"L":s|null,"R":s|null}}`; drift is a fraction of arm length).
 
+### 3.4a Detail tabs (Phase 0, chosen implementation)
+The time series and emotion data go to **separate tabs**, so the main tabs never change (`phase0-patches/README.md` has the step-by-step guide and ready-to-paste files). All three are optional: until a tab exists, the dashboard shows the labelled fallback charts.
+
+| Tab (sheet) | Columns | Linked to main row by (fallback) | Dashboard field |
+|---|---|---|---|
+| `Emotions` (FA) | `submitted_at, M03_timestamp, participant_name, phase, phase_label, n_samples, neutral_pct … surprised_pct, dominant, dominant_pct` | `submitted_at` (M03 + name) | `data.phaseEmotion`, `phaseDominant`, `phaseSamples` |
+| `Traces` (PLR) | `createdAt, testTakenAt, name, eye, t_ms, diameter_mm, baselineMs, stimulusMs, redilationMs, eyeOrder` (20 Hz, blank = dropped) | `createdAt` (testTakenAt + name) | `eyes.{side}.trace`, `protocol` |
+| `TimeSeries` (PD) | `Assessment ID, Participant Name, Test Date/Time, Arm, Time (s), Wrist Drift (norm), Palm Rotation (deg), Elbow Flexion (deg), Arm-to-Torso (deg), Finger Curl, Finger Spread, Wrist Tremor Amp, Elbow Drift (norm), Stability` (5 Hz) | `Assessment ID` (Test Date/Time + name) | `data.series` |
+
+Linking code: `js/data/detail.js`. Inline JSON columns from older patch designs, if present, take precedence. Integrity → Summary → *Detail tabs* shows rows, tests and links per tab. Config: `sources.json` keys `FAE`, `PLRT`, `PDT` (`optional: true`); the PD timeline panels are listed in `reference/pd-norms.json → seriesPanels`.
+
 ### 3.5 Identity and time fields
 | Test | Name | Timestamp priority | Demographics |
 |---|---|---|---|
@@ -151,11 +162,12 @@ Screen theme `darkTheme`, PDF theme `printTheme` (`js/charts/theme.js`). Patient
 
 | Chart | Data | Encoding | Fallback |
 |---|---|---|---|
-| FA symmetry + expression (`faChart.js`) | per procedure P1–P7 metric L/R; ratio metric flag; X12 | Upper axis: L/R bars as % of stronger side; dashed per-procedure border (yellow) and sig (red) lines; weaker bar outlined and ▲ when the app flag is border/sig. Lower axis: 100 % stacked expression per procedure | Missing L/R → hatched "not performed / below floor" stub. No X12 → lower axis removed, note "Expression data not captured" |
+| FA symmetry (`faChart.js`) | per procedure P1–P7 metric L/R; ratio metric flag | L/R bars as % of stronger side; dashed per-procedure border (yellow) and sig (red) lines; weaker bar outlined and ▲ when the app flag is border/sig | Missing L/R → hatched "not performed / below floor" stub |
+| FA expression profile (`faEmotionChart.js`) | `Emotions` tab per phase P1–P9 | 100 % stacked bars of 7 expression categories per procedure; dominant label in tooltip and caption | No data → note "Expression data not captured" |
 | Speech radar (`speechRadar.js`) | 5 domains | Patient polygon cyan, green typical zone ≥ 56 | — |
 | Slur markers (`slurPlots.js`) | 6 markers | Control Gaussian green, impaired rose, white needle; badge + LR | Gated markers greyed with reason |
 | PLR traces (`plrChart.js`) | `{side}_trace`, protocol | L/R diameter vs ms from light onset; yellow LIGHT ON band; ◆ MAX, ▼ MIN, latency line; gaps for dropped frames | Dumbbell MIN→MAX per eye with %CON; caption says traces not captured |
-| PD arm hold (`pdChart.js`) | `Series JSON` | 3 stacked axes (drift %, palm °, elbow °), reference bands, onset lines | Horizontal grouped bars of max values with reference boxes |
+| PD arm hold (`pdChart.js`) | `TimeSeries` tab (or legacy `Series JSON`) | Stacked panels from `seriesPanels` (drift %, palm °, elbow °, arm-to-torso °, finger curl, finger spread; empty measures hidden), reference bands, onset lines when inside the time axis | Horizontal grouped bars of max values with reference boxes |
 
 Charts never draw modelled or fabricated curves.
 
