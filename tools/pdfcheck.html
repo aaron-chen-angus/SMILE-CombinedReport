@@ -23,7 +23,7 @@
     await window.__vendorReady;
     const C = await loadConfig(new URL('../', location.href));
     setTimeZone(C.app.timezone, C.app.assumedOffsetMinutes);
-    const names = ['fa.csv', 'sessions.csv', 'parameters.csv', 'plr.csv', 'pd.csv'];
+    const names = ['fa.csv', 'sessions.csv', 'parameters.csv', 'plr.csv', 'pd.csv', 'fa_emotions.csv', 'plr_traces.csv', 'pd_timeseries.csv'];
     const files = await Promise.all(names.map(async n => ({ name: n, text: await (await fetch('../tests/fixtures/' + n)).text() })));
     const raw = await createCsvUploadSource(C.sources, files).fetchAll();
     const ds = buildDataset(raw, { cfg: C.app, rules: C.rules, aliases: C.aliases, faRef: C.faRef });

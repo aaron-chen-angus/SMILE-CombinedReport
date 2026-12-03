@@ -5,3 +5,4 @@ import './matching.test.js';
 import './adapters.test.js';
 import './interpret.test.js';
 import './csv.test.js';
+import './detail.test.js';

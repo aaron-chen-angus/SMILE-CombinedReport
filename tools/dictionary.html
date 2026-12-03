@@ -30,7 +30,7 @@
   const C = await loadConfig(new URL('../', location.href));
   setTimeZone(C.app.timezone, C.app.assumedOffsetMinutes);
   let mode = new URLSearchParams(location.search).get('source') || C.app.dataSource.mode, files = [];
-  if (mode === 'fixtures') { files = await Promise.all(['fa.csv', 'sessions.csv', 'parameters.csv', 'plr.csv', 'pd.csv'].map(async n => ({ name: n, text: await (await fetch('../tests/fixtures/' + n)).text() }))); mode = 'csvUpload'; }
+  if (mode === 'fixtures') { files = await Promise.all(['fa.csv', 'sessions.csv', 'parameters.csv', 'plr.csv', 'pd.csv', 'fa_emotions.csv', 'plr_traces.csv', 'pd_timeseries.csv'].map(async n => ({ name: n, text: await (await fetch('../tests/fixtures/' + n)).text() }))); mode = 'csvUpload'; }
   const ds = buildDataset(await createSource(mode, C.app, C.sources, files).fetchAll(), { cfg: C.app, rules: C.rules, aliases: C.aliases, faRef: C.faRef });
   const L = wideLayout(ds, ds.cases, C);
   const blocks = [['key', 'Key block'], ['selection', 'Per-test selection'], ['FA', 'FA source columns'], ['SP', 'Speech sessions columns'], ['SPparams', 'Speech parameters (pivoted)'], ['PLR', 'PLR source columns'], ['PD', 'Pronator Drift source columns'], ['derived', 'Dashboard-derived']];
