@@ -16,6 +16,14 @@
     "possible_left_pronator_drift": "L",
     "possible_right_pronator_drift": "R"
   },
+  "seriesPanels": [
+    { "key": "drift", "label": "Wrist drift", "axis": "Drift %", "unit": "% arm length", "scale": 100, "dp": 1, "band": [0, 3] },
+    { "key": "palm", "label": "Palm rotation (+ = toward pronation)", "axis": "Palm \u00b0", "unit": "\u00b0", "scale": 1, "dp": 1, "band": [0, 15] },
+    { "key": "elbow", "label": "Elbow flexion change", "axis": "Elbow \u00b0", "unit": "\u00b0", "scale": 1, "dp": 1 },
+    { "key": "armTorso", "label": "Arm-to-torso change", "axis": "Arm-torso \u00b0", "unit": "\u00b0", "scale": 1, "dp": 1 },
+    { "key": "fingerCurl", "label": "Finger curl change", "axis": "Finger curl", "unit": "", "scale": 1, "dp": 2 },
+    { "key": "fingerSpread", "label": "Finger spread change", "axis": "Finger spread", "unit": "", "scale": 1, "dp": 2 }
+  ],
   "normLabels": { "within": "Within range", "outside": "Outside context range", "no_reference": "No reference", "not_measured": "Not measured" },
   "precedenceNote": "The source app classifies in a fixed precedence: unable to assess, then bilateral, left or right pronator drift, then drift without pronation, then pronation without drift, then no significant drift."
 }

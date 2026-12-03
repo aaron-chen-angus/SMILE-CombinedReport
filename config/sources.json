@@ -23,6 +23,19 @@
     "nameColumn": "Participant Name", "timestampColumns": ["Test Date/Time", "Started At", "Exported At"],
     "signature": ["Participant Name", "Overall Classification"]
   },
+  "FAE": {
+    "label": "FA emotions (detail tab)", "sheetId": "1vKsR84I_hgEIY4fAL7YSY7LCcc9QwVaAj_y4M7XeD7M", "tab": "Emotions", "gid": null,
+    "optional": true, "signature": ["submitted_at", "phase", "happy_pct"]
+  },
+  "PLRT": {
+    "label": "PLR traces (detail tab)", "sheetId": "10gcGeJ8XRWaDYqvwquj0uh13LYmArTBcVFUNhDJVFZo", "tab": "Traces", "gid": null,
+    "optional": true, "signature": ["createdAt", "eye", "t_ms", "diameter_mm"]
+  },
+  "PDT": {
+    "label": "Pronator time series (detail tab)", "sheetId": "1OOmyyNWHg40keKS8rl8SQt7aQxwX14MdXsYQGiEVStQ", "tab": "TimeSeries", "gid": null,
+    "optional": true, "signature": ["Assessment ID", "Arm", "Time (s)"]
+  },
+  "tableKeys": ["FA", "SPS", "SPP", "PLR", "PD", "FAE", "PLRT", "PDT"],
   "tests": ["FA", "SP", "PLR", "PD"],
   "testLabels": { "FA": "Facial Asymmetry", "SP": "Speech Signal", "PLR": "Pupillary Light Reflex", "PD": "Pronator Drift" },
   "chipLabels": { "FA": "FACE", "SP": "SPEECH", "PLR": "PUPILS", "PD": "ARM" }

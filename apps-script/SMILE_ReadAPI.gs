@@ -17,7 +17,11 @@ const SOURCES = {
   spSessions: { id: '1JVTT4_wByF--IdQxlPJt-akq82RAgJ61w9A021IJzLw', tab: 'sessions' },
   spParams:   { id: '1JVTT4_wByF--IdQxlPJt-akq82RAgJ61w9A021IJzLw', tab: 'parameters' },
   plr:        { id: '10gcGeJ8XRWaDYqvwquj0uh13LYmArTBcVFUNhDJVFZo', tab: null }, // first sheet
-  pd:         { id: '1OOmyyNWHg40keKS8rl8SQt7aQxwX14MdXsYQGiEVStQ', tab: 'Results' }
+  pd:         { id: '1OOmyyNWHg40keKS8rl8SQt7aQxwX14MdXsYQGiEVStQ', tab: 'Results' },
+  // Detail tabs written by the Phase 0 patches (optional; TAB_NOT_FOUND until the first patched test).
+  faEmotions: { id: '1vKsR84I_hgEIY4fAL7YSY7LCcc9QwVaAj_y4M7XeD7M', tab: 'Emotions' },
+  plrTraces:  { id: '10gcGeJ8XRWaDYqvwquj0uh13LYmArTBcVFUNhDJVFZo', tab: 'Traces' },
+  pdSeries:   { id: '1OOmyyNWHg40keKS8rl8SQt7aQxwX14MdXsYQGiEVStQ', tab: 'TimeSeries' }
 };
 
 function doGet() {
