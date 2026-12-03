@@ -30,7 +30,7 @@ function sourceMode() {
 
 /** Demo / acceptance mode (?source=fixtures): loads tests/fixtures/*.csv through the csvUpload path. */
 async function fixtureFiles() {
-  const names = ['fa.csv', 'sessions.csv', 'parameters.csv', 'plr.csv', 'pd.csv'];
+  const names = ['fa.csv', 'sessions.csv', 'parameters.csv', 'plr.csv', 'pd.csv', 'fa_emotions.csv', 'plr_traces.csv', 'pd_timeseries.csv'];
   return Promise.all(names.map(async n => ({ name: n, text: await (await fetch(`tests/fixtures/${n}`, { cache: 'no-cache' })).text() })));
 }
 

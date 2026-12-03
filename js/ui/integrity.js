@@ -53,6 +53,13 @@ export function renderIntegrity(host, ds, C, ui) {
         h('div', { class: 'stat-card' }, h('div', { class: 'n' }, String(I.suggestions.length)), h('div', { class: 'l' }, 'merge suggestions'))),
       !I.allLoaded ? h('div', { class: 'warnbar', role: 'alert' }, 'At least one source failed to load. With any source missing, no complete case can form for that source.') : null,
       h('div', { class: 'cards' }, cards),
+      I.detail ? h('div', { class: 'card', style: { marginTop: '12px' } },
+        h('h2', null, 'Detail tabs (time series & emotions)'),
+        h('p', { class: 'note' }, 'Written by the updated FA, PLR and Pronator Drift apps to separate tabs. Only tests done after the update have detail; older tests show labelled summary charts.'),
+        table(['Tab', 'Rows', 'Tests in tab', 'Linked to a test record', 'Status'], [['FAE', 'FA "Emotions"'], ['PLRT', 'PLR "Traces"'], ['PDT', 'Pronator "TimeSeries"']].map(([k, label]) => {
+          const d = I.detail[k], st = ds.status[k] || {};
+          return [label, d.rows, d.groups, d.linked, st.note || (st.ok === false ? `failed: ${st.error}` : 'loaded')];
+        }))) : null,
       I.earlierValid.length ? section('Selected attempt unable, earlier valid attempt exists', ['Case', 'Test', 'Selected', 'Earlier valid', 'Earlier status'], I.earlierValid.map(e => [e.combinedId, e.test, e.selectedTs, e.earlierTs, e.earlierStatus]), C) : null);
   } else if (tab === 1) {
     body = section('Complete cases', ['Combined ID', 'Day', 'FA', 'SP', 'PLR', 'PD', 'Span (min)', 'Warnings'],

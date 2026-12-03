@@ -1,7 +1,6 @@
 /** Loading screen: per-source progress and row counts (R1.3), failures (R1.4), CSV upload drop zone (mode csvUpload). */
 import { h, replace } from '../util/dom.js';
-
-const KEYS = ['FA', 'SPS', 'SPP', 'PLR', 'PD'];
+import { tableKeys } from '../data/sources/tables.js';
 
 /**
  * Render the loader into a host and return a progress callback.
@@ -9,6 +8,7 @@ const KEYS = ['FA', 'SPS', 'SPP', 'PLR', 'PD'];
  * @returns {(key:string, st:{status:string, rows?:number, error?:string})=>void}
  */
 export function renderLoader(host, sources, mode) {
+  const KEYS = tableKeys(sources);
   const rows = {}, bar = h('i', { style: { width: '0%' } });
   const list = KEYS.map(k => {
     const st = h('span', { class: 'muted' }, 'waiting');
@@ -24,7 +24,8 @@ export function renderLoader(host, sources, mode) {
     if (st.status === 'loading') { el.textContent = 'loading\u2026'; el.className = 'muted'; return; }
     done++;
     bar.style.width = `${Math.round((done / KEYS.length) * 100)}%`;
-    if (st.status === 'ok') { el.textContent = `\u25CF ${st.rows} rows`; el.className = 'stat within'; }
+    if (st.status === 'ok' && st.note) { el.textContent = `\u25CB ${st.note}`; el.className = 'muted'; }
+    else if (st.status === 'ok') { el.textContent = `\u25CF ${st.rows} rows`; el.className = 'stat within'; }
     else { el.textContent = `\u25A0 failed: ${st.error}`; el.className = 'stat flagged'; }
   };
 }

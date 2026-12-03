@@ -1,7 +1,7 @@
 /** Pronator Drift panel (spec 7.6). */
 import { h, table } from '../util/dom.js';
 import { fx } from '../util/format.js';
-import { createPDChart } from '../charts/pdChart.js';
+import { createPDChart, pdSeriesPanels } from '../charts/pdChart.js';
 import { darkTheme } from '../charts/theme.js';
 import { PD_ARM_FIELDS } from '../data/adapters/pd.js';
 import { panelFrame, kpi, chartBox, track } from './panelCommon.js';
@@ -46,13 +46,16 @@ export function renderPD(cs, C, ui) {
     kpi('Sustained drift L / R', `${yn(a.left.sustained)} / ${yn(a.right.sustained)}`),
     kpi('Quality', d.quality ? d.quality.replace(/_/g, ' ') : null, { status: C.rules.PD.unableQualities.includes(d.quality) ? 'unable' : '', note: d.qualityMetrics.validFramePct === null ? '' : `${Math.round(d.qualityMetrics.validFramePct)}% valid frames` })
   ];
-  const { box, canvas } = chartBox(d.series ? 340 : 250, `Arm hold. Max drift left ${pct(a.left.maxDrift)}, right ${pct(a.right.maxDrift)}; pronation left ${fx(a.left.pronationDeg, 1)} right ${fx(a.right.pronationDeg, 1)} degrees.`);
+  const panels = d.series ? pdSeriesPanels(d.series, N) : [];
+  const alt = `Arm hold. Max drift left ${pct(a.left.maxDrift)}, right ${pct(a.right.maxDrift)}; pronation left ${fx(a.left.pronationDeg, 1)} right ${fx(a.right.pronationDeg, 1)} degrees.` +
+    (panels.length ? ` Time series shown for: ${panels.map(p => p.label).join(', ')}.` : '');
+  const { box, canvas } = chartBox(d.series ? 70 + panels.length * 85 : 250, alt);
   requestAnimationFrame(() => { try { track(createPDChart(canvas, rec, darkTheme, C)); } catch (e) { box.replaceWith(h('div', { class: 'warnbar' }, 'Chart unavailable: ' + e.message)); } });
   const mk = pdMarkers(d, N);
   const body = [
     box,
     h('p', { class: 'caption' }, d.series
-      ? 'Top: wrist drift (% arm length, green band = prototype context 0\u20133%). Middle: palm rotation change (+ = toward pronation, band 0\u201315\u00b0). Bottom: elbow flexion change (negative = elbow bending). Dashed lines mark drift onset.'
+      ? `Top to bottom: ${panels.map(p => p.label + (p.unit ? ` (${p.unit})` : '')).join('; ')}. Patient's LEFT arm blue, RIGHT arm orange. Green bands = prototype context ranges (drift 0\u20133%, palm 0\u201315\u00b0). Negative elbow flexion = elbow bending. Dashed lines mark drift onset. Gaps = no valid frames.`
       : 'Time-series not captured for this record (pre-v-next app version). Showing the maximum values per arm; green boxes show prototype context ranges where defined.'),
     h('div', { class: 'tablewrap', style: { maxHeight: 'none' } }, table(['Key marker', h('span', { class: 'L' }, 'Patient L'), h('span', { class: 'R' }, 'Patient R')],
       mk.map(m => (m.text !== undefined ? [m.label, h('span', { style: { gridColumn: 'span 2' } }, m.text), ''] : [m.label, h('span', { class: 'L' }, m.L), h('span', { class: 'R' }, m.R)]))))

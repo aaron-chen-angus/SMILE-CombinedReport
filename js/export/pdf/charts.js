@@ -1,12 +1,13 @@
 /** Off-screen print-theme chart rendering for the PDF (spec 9.1): the same chart factories, light palette, 2x DPR. */
 import { printTheme } from '../../charts/theme.js';
 import { createFAChart } from '../../charts/faChart.js';
+import { createFAEmotionChart } from '../../charts/faEmotionChart.js';
 import { createSpeechRadar } from '../../charts/speechRadar.js';
 import { createPLRChart } from '../../charts/plrChart.js';
 import { createPDChart } from '../../charts/pdChart.js';
 import { drawSlur, slurBadgeText } from '../../charts/slurPlots.js';
 
-const FACTORY = { FA: createFAChart, SPR: createSpeechRadar, PLR: createPLRChart, PD: createPDChart };
+const FACTORY = { FA: createFAChart, FAE: createFAEmotionChart, SPR: createSpeechRadar, PLR: createPLRChart, PD: createPDChart };
 
 function host() {
   let el = document.getElementById('pdf-offscreen');

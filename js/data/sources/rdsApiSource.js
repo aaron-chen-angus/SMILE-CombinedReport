@@ -20,6 +20,7 @@ export function createRdsApiSource(appCfg) {
       const tables = {}, status = {};
       for (const key of ['FA', 'SPS', 'SPP', 'PLR', 'PD']) {
         tables[key] = { header: [], rows: [] }; status[key] = { ok: false, rows: 0, error: msg };
+        // Detail tables (FAE, PLRT, PDT) are optional; in RDS they would come from screening_session.series.
         onProgress(key, { status: 'error', error: msg });
       }
       return { tables, status, fetchedAt: new Date().toISOString() };

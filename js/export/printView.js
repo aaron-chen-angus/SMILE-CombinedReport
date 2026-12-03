@@ -25,7 +25,7 @@ async function data(C) {
   let mode = new URLSearchParams(location.search).get('source') || C.app.dataSource.mode;
   let files = [];
   if (mode === 'fixtures') {
-    files = await Promise.all(['fa.csv', 'sessions.csv', 'parameters.csv', 'plr.csv', 'pd.csv'].map(async n => ({ name: n, text: await (await fetch('tests/fixtures/' + n)).text() })));
+    files = await Promise.all(['fa.csv', 'sessions.csv', 'parameters.csv', 'plr.csv', 'pd.csv', 'fa_emotions.csv', 'plr_traces.csv', 'pd_timeseries.csv'].map(async n => ({ name: n, text: await (await fetch('tests/fixtures/' + n)).text() })));
     mode = 'csvUpload';
   }
   if (mode === 'csvUpload' && !files.length) throw new Error('The print view cannot use CSV upload mode. Use the PDF button on the dashboard, or set a sheet source.');
@@ -62,7 +62,8 @@ export async function renderPrintView() {
     h('p', null, h('strong', null, s.sentence)), h('p', null, s.suffix));
   let n = 0;
   const fa = sel.FA.data;
-  doc.append(h('h2', null, '3. Facial Asymmetry'), await fig('FA', sel.FA, C, 900, fa.phaseEmotion ? 470 : 360, ++n, 'Movement symmetry by procedure (% of stronger side; patient\u2019s LEFT cyan, RIGHT orange).'),
+  doc.append(h('h2', null, '3. Facial Asymmetry'), await fig('FA', sel.FA, C, 900, 360, ++n, 'Movement symmetry by procedure (% of stronger side; patient\u2019s LEFT cyan, RIGHT orange).'),
+    fa.phaseEmotion ? await fig('FAE', sel.FA, C, 900, 330, ++n, 'Expression profile by procedure (mean probability, 100% stacked). Not felt emotion; never feeds the asymmetry score.') : h('p', null, 'Expression data not captured for this record.'),
     tbl(['ID', 'Metric', 'L', 'R', 'Value', 'Flag'], C.faRef.metrics.map(m => { const v = fa.metrics[m.id] || {}; return [m.id, m.name, fx(v.L, m.dp), fx(v.R, m.dp), fx(v.value, m.dp), v.flag || '\u2014']; })),
     h('ul', null, talkingPoints(sel.FA, C).map(t => h('li', null, t))));
   doc.append(h('h2', null, '4. Speech Signal'), await fig('SPR', sel.SP, C, 620, 460, ++n, 'Speech domain radar.'),
@@ -73,7 +74,7 @@ export async function renderPrintView() {
   doc.append(h('h2', null, '5. Pupillary Light Reflex'), await fig('PLR', sel.PLR, C, 900, 380, ++n, C.plrCtx.traceCaption),
     tbl(['Indicator', 'Unit', 'L', 'R', '\u0394', 'Context'], plrRows(sel.PLR.data, C.plrCtx).map(r => [r.label, r.unit, typeof r.L === 'boolean' ? (r.L ? '\u2713' : '\u2717') : fx(r.L, r.dp), typeof r.R === 'boolean' ? (r.R ? '\u2713' : '\u2717') : fx(r.R, r.dp), r.delta === null ? '\u2014' : fx(r.delta, r.dp), r.context])),
     h('ul', null, talkingPoints(sel.PLR, C).map(t => h('li', null, t))));
-  doc.append(h('h2', null, '6. Pronator Drift'), await fig('PD', sel.PD, C, 900, sel.PD.data.series ? 470 : 330, ++n, 'Arm hold (patient\u2019s LEFT cyan, RIGHT orange).'),
+  doc.append(h('h2', null, '6. Pronator Drift'), await fig('PD', sel.PD, C, 900, sel.PD.data.series ? 650 : 330, ++n, 'Arm hold over time (patient\u2019s LEFT cyan, RIGHT orange).'),
     tbl(['Marker', 'L', 'R'], pdMarkers(sel.PD.data, C.pdNorms).map(m => [m.label, m.text ?? m.L, m.text ? '' : m.R])),
     h('ul', null, talkingPoints(sel.PD, C).map(t => h('li', null, t))));
   doc.append(h('h2', null, '7. Provenance'), tbl(['Test', 'Row', 'App version', 'Selected (SGT)', 'Earlier attempts'], TESTS.map(t => [t, String(sel[t].sourceRowIndex), sel[t].appVersion || '\u2014', sel[t].tsSGT, String(cs.superseded[t].length)])),

@@ -2,6 +2,7 @@
 import { h, table } from '../util/dom.js';
 import { fx } from '../util/format.js';
 import { createFAChart, faProcedureRows } from '../charts/faChart.js';
+import { createFAEmotionChart, emotionRows } from '../charts/faEmotionChart.js';
 import { darkTheme } from '../charts/theme.js';
 import { panelFrame, kpi, chartBox, track } from './panelCommon.js';
 
@@ -41,14 +42,22 @@ export function renderFA(cs, C, ui) {
   ];
   const rows = faProcedureRows(d, C.faRef);
   const alt = 'Movement symmetry by procedure. ' + rows.filter(r => r.pctL !== null).map(r => `${r.label}: left ${Math.round(r.pctL)}%, right ${Math.round(r.pctR)}%, flag ${r.flag}`).join('; ');
-  const { box, canvas } = chartBox(ui.expanded ? 420 : 330, alt);
+  const { box, canvas } = chartBox(ui.expanded ? 380 : 300, alt);
+  const emo = emotionRows(d, C.faRef);
+  const emoAlt = 'Expression profile by procedure: ' + emo.map(r => `${r.label} mostly ${r.dominant}`).join('; ');
+  const eb = emo.length ? chartBox(ui.expanded ? 320 : 260, emoAlt) : null;
   const body = [
     d.symptomOnset === 'sudden_now' ? h('div', { class: 'alert995', role: 'alert' }, 'Symptom onset recorded as sudden / now. If symptoms are sudden, call 995.') : null,
     h('div', { class: 'legend' }, h('span', null, h('i', { style: { border: `2px dashed ${darkTheme.yellow}` } }), 'borderline line'), h('span', null, h('i', { style: { border: `2px dashed ${darkTheme.red}` } }), 'significant line'), h('span', null, '\u25B2 app flag on weaker side')),
     box,
-    d.phaseEmotion ? h('p', { class: 'caption' }, EMO_CAPTION) : h('p', { class: 'caption' }, 'Expression data not captured for this record.')
+    h('h4', { class: 'head', style: { fontSize: '11px', color: 'var(--cyan)', margin: '14px 0 4px' } }, 'Expression profile by procedure'),
+    eb ? eb.box : h('div', { class: 'note' }, 'Expression data not captured for this record. It appears for tests done after the SMILE-FA app update (Emotions tab).'),
+    eb ? h('p', { class: 'caption' }, 'Dominant: ' + emo.map(r => `${r.id} ${r.dominant}`).join(' \u00b7 ') + '. ' + EMO_CAPTION) : null
   ];
-  requestAnimationFrame(() => { try { track(createFAChart(canvas, rec, darkTheme, C)); } catch (e) { box.replaceWith(h('div', { class: 'warnbar' }, 'Chart unavailable: ' + e.message)); } });
+  requestAnimationFrame(() => {
+    try { track(createFAChart(canvas, rec, darkTheme, C)); } catch (e) { box.replaceWith(h('div', { class: 'warnbar' }, 'Chart unavailable: ' + e.message)); }
+    if (eb) { try { track(createFAEmotionChart(eb.canvas, rec, darkTheme, C)); } catch (e) { eb.box.replaceWith(h('div', { class: 'warnbar' }, 'Chart unavailable: ' + e.message)); } }
+  });
   const detail = () => {
     const metaRows = C.faRef.metrics.map(m => {
       const v = d.metrics[m.id] || {}; const t = faThresholdText(m.id, C.faThr);

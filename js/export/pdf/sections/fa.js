@@ -23,10 +23,13 @@ export async function faSection(doc, { cs, C }) {
     ['C12 Flags', c.flags.join(', ') || 'none', 'Q17 Quality', d.q17 === null ? '\u2014' : `${Math.round(d.q17)}/100`],
     ['C07 Sunnybrook analogue', d.sunnybrook === null ? 'not captured' : fx(d.sunnybrook, 0), 'App version', r.appVersion || 'not recorded']
   ], { columnStyles: { 0: { fontStyle: 'bold', cellWidth: 46 }, 2: { fontStyle: 'bold', cellWidth: 46 } } });
-  const img = await chartPng('FA', r, C, 900, d.phaseEmotion ? 470 : 360);
-  doc.figure(img, doc.CW, doc.CW * (d.phaseEmotion ? 470 : 360) / 900,
-    'Movement symmetry by procedure. Bars show each side as % of the stronger side (patient\u2019s LEFT cyan, RIGHT orange). Dashed lines are the provisional borderline (amber) and significant (red) thresholds; outlined bars and triangles mark the source app\u2019s own flag on the weaker side.' +
-    (d.phaseEmotion ? ' Lower panel: mean expression probabilities per procedure. Expression categories are not felt emotion, and facial weakness can bias them; they never feed the asymmetry score.' : ' Expression data not captured for this record.'));
+  const img = await chartPng('FA', r, C, 900, 360);
+  doc.figure(img, doc.CW, doc.CW * 360 / 900,
+    'Movement symmetry by procedure. Bars show each side as % of the stronger side (patient\u2019s LEFT cyan, RIGHT orange). Dashed lines are the provisional borderline (amber) and significant (red) thresholds; outlined bars and triangles mark the source app\u2019s own flag on the weaker side.');
+  if (d.phaseEmotion) {
+    doc.figure(await chartPng('FAE', r, C, 900, 330), doc.CW, doc.CW * 330 / 900,
+      'Expression profile by procedure: mean probability of each of seven expression categories during each procedure (100% stacked). Expression categories are not felt emotion, and facial weakness can bias them; they are shown for context and compliance and never feed the asymmetry score.');
+  } else doc.para('Expression data not captured for this record (tests before the SMILE-FA Emotions update).', { pt: 8.5, color: P.grey });
   doc.table('All FA metrics', ['ID', 'Metric', 'L', 'R', 'Value', 'Unit', 'Border', 'Sig', 'App flag'], C.faRef.metrics.map(m => {
     const v = d.metrics[m.id] || {}; const t = faThresholdText(m.id, C.faThr);
     return [m.id, m.name, fx(v.L, m.dp), fx(v.R, m.dp), fx(v.value, m.dp), m.unit, t.border || '\u2014', t.sig || '\u2014', { content: v.flag || '\u2014', styles: { textColor: flagStatus(v.flag) === 'within' ? P.text : flagStatus(v.flag) === 'flagged' ? P.red : P.amber, fontStyle: v.flag && v.flag !== 'none' ? 'bold' : 'normal' } }];

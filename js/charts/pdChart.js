@@ -41,32 +41,44 @@ export function createPDChart(canvas, rec, t, C, opt = {}) {
     });
   }
   const s = d.series, T = s.t;
+  const panels = pdSeriesPanels(s, N);
   const series = (side, key, scale = 1) => T.map((x, i) => { const v = s[side] && s[side][key] ? s[side][key][i] : null; return { x, y: v === null || v === undefined ? null : v * scale }; });
-  const ds = [];
-  for (const [axisId, key, scale, name] of [['y', 'drift', 100, 'drift'], ['y2', 'palm', 1, 'palm rotation'], ['y3', 'elbow', 1, 'elbow flexion']]) {
-    ds.push({ label: `LEFT ${name}`, data: series('L', key, scale), yAxisID: axisId, borderColor: t.left, backgroundColor: t.left, pointRadius: 0, borderWidth: 2, spanGaps: false });
-    ds.push({ label: `RIGHT ${name}`, data: series('R', key, scale), yAxisID: axisId, borderColor: t.right, backgroundColor: t.right, pointRadius: 0, borderWidth: 2, spanGaps: false });
-  }
-  const ann = {
-    driftBand: { type: 'box', yScaleID: 'y', yMin: N.wristDrift.lo * 100, yMax: N.wristDrift.hi * 100, backgroundColor: t.band, borderWidth: 0 },
-    palmBand: { type: 'box', yScaleID: 'y2', yMin: N.palmRotation.lo, yMax: N.palmRotation.hi, backgroundColor: t.band, borderWidth: 0 }
-  };
+  const ds = [], ann = {};
+  panels.forEach((p, i) => {
+    const axisId = `p${i}`;
+    ds.push({ label: `LEFT ${p.label}`, data: series('L', p.key, p.scale), yAxisID: axisId, borderColor: t.left, backgroundColor: t.left, pointRadius: 0, borderWidth: 2, spanGaps: false, unit: p.unit, dp: p.dp });
+    ds.push({ label: `RIGHT ${p.label}`, data: series('R', p.key, p.scale), yAxisID: axisId, borderColor: t.right, backgroundColor: t.right, pointRadius: 0, borderWidth: 2, spanGaps: false, unit: p.unit, dp: p.dp });
+    if (p.band) ann[`band${i}`] = { type: 'box', yScaleID: axisId, yMin: p.band[0], yMax: p.band[1], backgroundColor: t.band, borderWidth: 0 };
+  });
+  const tMin = T[0], tMax = T[T.length - 1];
   for (const [side, col] of [['L', t.left], ['R', t.right]]) {
     const on = s.onset ? s.onset[side] : null;
-    if (on !== null && on !== undefined) ann[`on${side}`] = { type: 'line', xMin: on, xMax: on, borderColor: col, borderDash: [6, 4], borderWidth: 1.5, label: { display: true, content: `onset ${side}`, position: 'start', color: col, backgroundColor: 'transparent', font: { size: 9 } } };
+    // Only draw onset when it lies on this time axis (guards against unit mismatches in older rows).
+    if (on !== null && on !== undefined && on >= tMin && on <= tMax) ann[`on${side}`] = { type: 'line', xMin: on, xMax: on, borderColor: col, borderDash: [6, 4], borderWidth: 1.5, label: { display: true, content: `drift onset ${side}`, position: 'start', color: col, backgroundColor: 'transparent', font: { size: 9 } } };
   }
+  o.plugins.tooltip.mode = 'nearest';
+  o.plugins.tooltip.intersect = false;
+  o.plugins.tooltip.callbacks = { label: item => (item.raw.y === null ? null : `${item.dataset.label}: ${item.raw.y.toFixed(item.dataset.dp)} ${item.dataset.unit} at ${item.raw.x.toFixed(1)} s`) };
   o.plugins.annotation = { annotations: ann };
   o.plugins.legend.labels.filter = item => item.datasetIndex < 2;
   o.plugins.legend.labels.generateLabels = () => [
     { text: "Patient's LEFT arm", fillStyle: t.left, strokeStyle: t.left, fontColor: t.text, datasetIndex: 0 },
     { text: "Patient's RIGHT arm", fillStyle: t.right, strokeStyle: t.right, fontColor: t.text, datasetIndex: 1 }];
   o.plugins.legend.onClick = () => {};
-  // Stacked axes are laid out bottom-up in definition order: elbow (bottom), palm, drift (top) per spec 7.6.
-  o.scales = {
-    x: axis(t, { type: 'linear', title: { text: 'Time (s)' } }),
-    y3: axis(t, { stack: 'pd', stackWeight: 1, offset: true, title: { text: 'Elbow \u00b0' } }),
-    y2: axis(t, { stack: 'pd', stackWeight: 1, offset: true, title: { text: 'Palm \u00b0' } }),
-    y: axis(t, { stack: 'pd', stackWeight: 1, offset: true, title: { text: 'Drift %' } })
-  };
+  // Stacked axes are laid out bottom-up in definition order, so define them in reverse: the first panel (drift) sits on top.
+  o.scales = { x: axis(t, { type: 'linear', min: tMin, max: tMax, title: { text: 'Time (s)' } }) };
+  for (let i = panels.length - 1; i >= 0; i--) {
+    o.scales[`p${i}`] = axis(t, { stack: 'pd', stackWeight: 1, offset: true, title: { text: panels[i].axis }, ticks: { color: t.muted, font: { family: t.font, size: 9 }, maxTicksLimit: 4 } });
+  }
   return new Chart(canvas, { type: 'line', data: { datasets: ds }, options: o });
+}
+
+/**
+ * Pure: the configured time-series panels that have at least one value in either arm.
+ * @param {object} series PD series {t, L{...}, R{...}} @param {object} N pd-norms.json
+ * @returns {object[]}
+ */
+export function pdSeriesPanels(series, N) {
+  const has = key => ['L', 'R'].some(a => series[a] && Array.isArray(series[a][key]) && series[a][key].some(v => v !== null && v !== undefined));
+  return (N.seriesPanels || []).filter(p => has(p.key));
 }
