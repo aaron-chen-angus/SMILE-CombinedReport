@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SMILE Combined Report - tests</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 14px/1.5 Consolas, monospace; background: #050810; color: #e8eaf0; padding: 20px; }
+  h2 { color: #ff6b00; } h3 { color: #00e5ff; margin: 18px 0 4px; }
+  .pass { color: #00e676; } .fail { color: #ff3333; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>SMILE Combined Report - unit tests</h1>
+<div id="out">Running...</div>
+<pre id="log"></pre>
+<script src="vendor/papaparse.min.js"></script>
+<script type="module">
+  import { run } from './tests/harness.js';
+  const out = document.getElementById('out');
+  try {
+    await import('./tests/all.js');
+    out.textContent = '';
+    const r = await run(out);
+    document.getElementById('log').textContent = r.failures.join('\n');
+  } catch (e) {
+    out.textContent = 'LOAD ERROR: ' + e.message;
+    document.title = 'RESULT loaderror ' + e.message;
+  }
+</script>
+</body>
+</html>

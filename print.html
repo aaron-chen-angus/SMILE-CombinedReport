@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<title>SMILE Combined Report - print view</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/print.css">
+<script src="js/vendorLoader.js"></script>
+</head>
+<body>
+<div class="toolbar"><button type="button" onclick="window.print()">Print / Save as PDF</button><a href="index.html">Back to dashboard</a></div>
+<div class="doc" id="doc"><p>Loading report&hellip;</p></div>
+<div class="pfooter">Research prototype — not a diagnostic device. If symptoms are sudden, call 995.</div>
+<script type="module">
+  import { renderPrintView } from './js/export/printView.js';
+  const doc = document.getElementById('doc');
+  try { await window.__vendorReady; doc.textContent = ''; await renderPrintView(); document.title += ' - ready'; }
+  catch (e) { doc.textContent = 'Could not build the print view: ' + e.message; }
+</script>
+</body>
+</html>

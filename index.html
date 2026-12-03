@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<title>SMILE Combined Report</title>
+<meta name="viewport" content="width=1024, initial-scale=1">
+<meta name="description" content="SMILE combined screening dashboard: Facial Asymmetry, Speech Signal, Pupillary Light Reflex and Pronator Drift. Research prototype, not diagnostic.">
+<meta name="theme-color" content="#050810">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050810'/%3E%3Cpath d='M7 19c3 5 15 5 18 0' stroke='%23ff6b00' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='12' r='2.5' fill='%2300e5ff'/%3E%3Ccircle cx='21' cy='12' r='2.5' fill='%23ff6b00'/%3E%3C/svg%3E">
+<script src="js/vendorLoader.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<noscript>This app needs JavaScript. Research prototype — screening indicators only, not a diagnosis. If symptoms are sudden, call 995.</noscript>
+<div class="loader card" style="margin:80px auto;max-width:620px;text-align:center">
+  <p class="head" style="color:#ff6b00">SMILE &bull; Combined Report</p>
+  <p class="muted" id="boot-msg">Starting&hellip;</p>
+  <p style="color:#ffb27a;font-size:13px">Research prototype — screening indicators only, not a diagnosis. If symptoms are sudden, call 995.</p>
+</div>
+<script>
+  // Browsers block JavaScript modules on file:// pages, so the app cannot start when opened by double-clicking.
+  (function () {
+    function help(reason) {
+      var el = document.getElementById('boot-msg');
+      if (!el) return;
+      el.style.textAlign = 'left';
+      el.style.color = '#e8eaf0';
+      el.innerHTML = '<strong style="color:#ffcc00">' + reason + '</strong><br><br>' +
+        'Open the app through a web address instead:<br>' +
+        '&bull; Online: <code>https://aaron-chen-angus.github.io/SMILE-CombinedReport/</code><br>' +
+        '&bull; On this PC: in this folder run<br><code>powershell -ExecutionPolicy Bypass -File tools/serve.ps1 -Port 8090</code><br>' +
+        'then go to <code>http://localhost:8090/</code>';
+    }
+    if (location.protocol === 'file:') { help('This page was opened from disk (file://), which browsers do not allow for this app.'); return; }
+    setTimeout(function () { if (document.getElementById('boot-msg')) help('The app is taking too long to start. Check your connection, then reload.'); }, 20000);
+  })();
+</script>
+</body>
+</html>
