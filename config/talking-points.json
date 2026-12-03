@@ -1,0 +1,37 @@
+{
+  "max": 4,
+  "qualityNoteBelow": 75,
+  "FA": {
+    "smile": "Smile: the patient's {weakSide} mouth corner moved {pct}% as much as the {strongSide} ({flag}).",
+    "pucker": "Lip pucker: the patient's {weakSide} side moved {pct}% as much as the {strongSide} ({flag}).",
+    "browSymmetric": "Brow raise was symmetric (ratio {B02}), which is consistent with forehead sparing.",
+    "brow": "Brow raise: the patient's {weakSide} brow moved {pct}% as much as the {strongSide} ({flag}).",
+    "composite": "Overall facial asymmetry index {fai}/100 ({band}); pattern: {pattern}.",
+    "none": "No facial movement metric was flagged by the source app.",
+    "quality": "Recording quality was {q17}/100, so interpret with care."
+  },
+  "SP": {
+    "di": "Speech sits {di}/100 from typical ({band}); the most affected domain is {domain} ({score}).",
+    "markers": "{n} of {m} eligible dysarthria markers resemble the impaired distribution: {list}.",
+    "markersNone": "None of the {m} eligible dysarthria markers resemble the impaired distribution.",
+    "flags": "{n} speech parameters are outside the reference range.",
+    "gating": "{note}"
+  },
+  "PLR": {
+    "aniso": "Resting pupils differ by {aniso} mm ({context}); the {larger} pupil is larger.",
+    "constriction": "Left eye constricted {conL}% vs right {conR}%; max velocity {mcvL} vs {mcvR} mm/s.",
+    "indicator": "Source app indicator: {indicator} (score {score} vs threshold {thr}).",
+    "unreliable": "The session was marked unreliable by the source app."
+  },
+  "PD": {
+    "arm": "The {arm} arm drifted to {drift}% of arm length with {sustained} and {pron}\u00b0 palm rotation.",
+    "classification": "Source app classification: {label}.",
+    "norms": "Reference comparison: wrist drift {wd}, palm rotation {pr}.",
+    "quality": "Recording quality was {quality}."
+  },
+  "integrated": {
+    "fastMap": "Face (FA), Arm (PD) and Speech (SP) correspond to the F, A and S of FAST. Pupils are an adjunct; the E of BE-FAST refers to vision loss, not pupils.",
+    "nextSteps": "Generic next steps: repeat the screen if quality was low, compare with the person's usual baseline, and refer for clinical examination if any finding is new or concerning.",
+    "emergency": "If symptoms are sudden, call 995."
+  }
+}

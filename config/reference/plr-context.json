@@ -1,0 +1,16 @@
+{
+  "_note": "Context values from paediatric/normative pupillometer data (PLR DOCUMENTATION 2.2). These are context, not thresholds. Never labelled 'abnormal'.",
+  "anisocoria": { "commonMm": 0.5, "mostHealthyMm": 1.0, "text": "Physiological anisocoria of 0.5 mm or less is common; 1.0 mm or less in most healthy people." },
+  "indicators": [
+    { "key": "baselineMm", "label": "Baseline diameter (MAX)", "unit": "mm", "dp": 1, "why": "Resting size; a side difference is anisocoria.", "context": { "mean": 6.6 }, "contextText": "~6.6 mm normative" },
+    { "key": "minMm", "label": "Minimum diameter (MIN)", "unit": "mm", "dp": 1, "why": "How small the pupil gets.", "context": { "mean": 4.7 }, "contextText": "~4.7 mm normative" },
+    { "key": "percentConstriction", "label": "Constriction (%CON)", "unit": "%", "dp": 0, "why": "Reflex amplitude; reduced in a sluggish or non-reactive pupil.", "context": { "mean": 30 }, "contextText": "~30% normative" },
+    { "key": "latencyMs", "label": "Latency (LAT)", "unit": "ms", "dp": 0, "why": "Delay to onset; prolonged in afferent or efferent dysfunction.", "context": { "mean": 230 }, "contextText": "~230 ms normative" },
+    { "key": "meanVelocity", "label": "Mean constriction velocity (ACV)", "unit": "mm/s", "dp": 2, "why": "Reflex speed; a key sluggishness marker.", "context": { "mean": 3.70 }, "contextText": "~3.7 mm/s normative" },
+    { "key": "maxVelocity", "label": "Max constriction velocity (MCV)", "unit": "mm/s", "dp": 2, "why": "Peak speed; reduced velocity is used in neuro-critical-care pupillometry as an early warning sign.", "context": {}, "contextText": "owner to confirm cut-off" },
+    { "key": "reliable", "label": "Reliable", "unit": "", "dp": 0, "why": "Per-eye reliability gate (at least 8 frames, focus at least 0.25, ...).", "context": {}, "contextText": "" }
+  ],
+  "neurologyNote": "Unequal pupils together with a reduced or slowed light reaction on one side warrant clinical pupil examination. Smartphone-camera pupillometry is a screening aid and is affected by lighting, iris colour, medication and camera control.",
+  "traceCaption": "Eyes measured sequentially (dwell-and-switch); traces aligned to each eye's own light onset. Not a swinging-flashlight / RAPD test.",
+  "asymmetryFormula": "Asymmetry score = \u0394%CON + 10 \u00d7 \u0394ACV (default threshold 20, unvalidated)."
+}

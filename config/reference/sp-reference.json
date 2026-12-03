@@ -1,0 +1,37 @@
+{
+  "_source": "speechsignal src/data/reference.js REF (vendored verbatim). Keys are the 'parameter' values in the parameters tab.",
+  "domains": [
+    ["pronunciation", "Pronunciation"], ["intonation", "Intonation"], ["fluency", "Fluency"], ["voice", "Voice quality"], ["clarity", "Clarity"]
+  ],
+  "typicalDomainScore": 56,
+  "ref": {
+    "articulationRate": { "lab": "Articulation rate", "u": "syll/s", "lo": 4.0, "hi": 6.2, "dir": "low", "g": "fluency" },
+    "speechRate": { "lab": "Speech rate", "u": "syll/s", "lo": 3.0, "hi": 5.5, "dir": "low", "g": "fluency" },
+    "pauseRatio": { "lab": "Pause ratio", "u": "", "lo": 0.05, "hi": 0.32, "dir": "high", "g": "fluency" },
+    "pauseMean": { "lab": "Mean pause", "u": "s", "lo": 0.15, "hi": 0.60, "dir": "high", "g": "fluency" },
+    "modPeak": { "lab": "Syllabic rhythm peak", "u": "Hz", "lo": 3.0, "hi": 6.5, "dir": "low", "g": "fluency" },
+    "hullArea": { "lab": "Vowel space (hull)", "u": "Hz\u00b2", "lo": 250000, "hi": 800000, "dir": "low", "g": "pronunciation", "prov": 1 },
+    "workingArea": { "lab": "Articulatory working area", "u": "Hz\u00b2", "lo": 200000, "hi": 900000, "dir": "low", "g": "pronunciation", "prov": 1 },
+    "f2Range": { "lab": "F2 excursion", "u": "Hz", "lo": 800, "hi": 1900, "dir": "low", "g": "pronunciation", "prov": 1 },
+    "f1Range": { "lab": "F1 excursion", "u": "Hz", "lo": 250, "hi": 700, "dir": "low", "g": "pronunciation", "prov": 1 },
+    "f2Slope": { "lab": "F2 transition speed", "u": "Hz/s", "lo": 450, "hi": 1700, "dir": "low", "g": "pronunciation", "prov": 1 },
+    "fcr": { "lab": "Formant centralisation ratio", "u": "", "lo": 0.80, "hi": 1.02, "dir": "high", "g": "pronunciation" },
+    "f2Ratio": { "lab": "F2(i)/F2(u)", "u": "", "lo": 1.9, "hi": 3.4, "dir": "low", "g": "pronunciation" },
+    "f0SdSemitones": { "lab": "Pitch variation", "u": "st", "lo": 1.8, "hi": 5.5, "dir": "low", "g": "intonation", "nonTonal": 1 },
+    "f0RangeSemitones": { "lab": "Pitch range", "u": "st", "lo": 6, "hi": 20, "dir": "low", "g": "intonation", "nonTonal": 1 },
+    "intensitySd": { "lab": "Loudness variation", "u": "dB", "lo": 3.0, "hi": 11, "dir": "low", "g": "intonation" },
+    "cpps": { "lab": "Cepstral peak prominence", "u": "dB", "lo": 6.0, "hi": 14, "dir": "low", "g": "voice" },
+    "hnrMean": { "lab": "Harmonics-to-noise", "u": "dB", "lo": 8, "hi": 20, "dir": "low", "g": "voice" },
+    "jitterRap": { "lab": "Jitter RAP (connected)", "u": "%", "lo": 0.08, "hi": 0.70, "dir": "high", "g": "voice", "prov": 1 },
+    "shimmerApq5": { "lab": "Shimmer APQ5 (connected)", "u": "%", "lo": 0.8, "hi": 4.5, "dir": "high", "g": "voice", "prov": 1 },
+    "voicedFraction": { "lab": "Voicing continuity", "u": "", "lo": 0.42, "hi": 0.82, "dir": "low", "g": "clarity" },
+    "phonationRatio": { "lab": "Phonation ratio", "u": "", "lo": 0.60, "hi": 0.95, "dir": "low", "g": "clarity" },
+    "tilt": { "lab": "Spectral tilt", "u": "dB/kHz", "lo": -16, "hi": -7, "dir": "low", "g": "clarity" },
+    "centroid": { "lab": "Spectral centroid", "u": "Hz", "lo": 450, "hi": 1400, "dir": "low", "g": "clarity", "prov": 1 },
+    "vJitter": { "lab": "Jitter local (vowel)", "u": "%", "lo": 0.10, "hi": 1.04, "dir": "high", "g": "voice" },
+    "vShimmer": { "lab": "Shimmer local (vowel)", "u": "%", "lo": 0.8, "hi": 3.81, "dir": "high", "g": "voice" },
+    "vHnr": { "lab": "HNR (vowel)", "u": "dB", "lo": 15, "hi": 32, "dir": "low", "g": "voice" },
+    "vCpps": { "lab": "CPPS (vowel)", "u": "dB", "lo": 9, "hi": 20, "dir": "low", "g": "voice" },
+    "vMpt": { "lab": "Maximum phonation time", "u": "s", "lo": 12, "hi": 40, "dir": "low", "g": "voice" }
+  }
+}

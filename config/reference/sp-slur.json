@@ -1,0 +1,15 @@
+{
+  "_source": "speechsignal src/data/slur.js (vendored). Markers are never combined into a probability.",
+  "markers": [
+    { "id": "wpm", "label": "Speaking rate", "unit": "words/min", "dir": "low", "firm": true, "enOnly": true, "ctrl": { "m": 170, "sd": 20 }, "dys": { "m": 107, "sd": 34 }, "source": { "kind": "wpm" } },
+    { "id": "artrate", "label": "Articulation rate", "unit": "syll/s", "dir": "low", "firm": false, "enOnly": true, "ctrl": { "m": 5.0, "sd": 0.6 }, "dys": { "m": 3.7, "sd": 0.9 }, "source": { "kind": "param", "key": "articulationRate" } },
+    { "id": "fcr", "label": "Vowel centralisation (FCR)", "unit": "", "dir": "high", "firm": false, "enOnly": false, "ctrl": { "m": 0.94, "sd": 0.07 }, "dys": { "m": 1.12, "sd": 0.12 }, "source": { "kind": "param", "key": "fcr" } },
+    { "id": "f2r", "label": "F2(i)/F2(u) ratio", "unit": "", "dir": "low", "firm": false, "enOnly": false, "ctrl": { "m": 2.60, "sd": 0.45 }, "dys": { "m": 1.80, "sd": 0.40 }, "source": { "kind": "param", "key": "f2Ratio" } },
+    { "id": "cpps", "label": "Cepstral peak prominence", "unit": "dB", "dir": "low", "firm": true, "enOnly": false, "cut": 9.33, "needsCalibration": true, "ctrl": { "m": 11.8, "sd": 1.9 }, "dys": { "m": 7.6, "sd": 2.4 }, "source": { "kind": "param", "key": "cpps" } },
+    { "id": "pause", "label": "Pause burden", "unit": "ratio", "dir": "high", "firm": false, "enOnly": false, "ctrl": { "m": 0.18, "sd": 0.07 }, "dys": { "m": 0.38, "sd": 0.13 }, "source": { "kind": "param", "key": "pauseRatio" } }
+  ],
+  "badges": { "resemblesControlBelowLR": 0.33, "resemblesImpairedAboveLR": 3.0, "label": { "control": "resembles control", "overlap": "overlap", "impaired": "resembles impaired" } },
+  "preferredTasks": ["read", "free"],
+  "tonalLanguages": ["zh", "yue", "nan", "th", "vi", "my"],
+  "englishCodes": ["en"]
+}

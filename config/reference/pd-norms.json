@@ -1,0 +1,21 @@
+{
+  "_note": "Prototype seed ranges - pending clinical validation.",
+  "wristDrift": { "lo": 0, "hi": 0.03, "label": "Wrist drift", "unit": "% arm length" },
+  "palmRotation": { "lo": 0, "hi": 15, "label": "Palm rotation", "unit": "\u00b0" },
+  "tremorHz": { "lo": 8, "hi": 12, "label": "Wrist tremor frequency", "unit": "Hz" },
+  "classificationLabels": {
+    "unable_to_assess": "Unable to assess",
+    "possible_left_pronator_drift": "Possible LEFT pronator drift",
+    "possible_right_pronator_drift": "Possible RIGHT pronator drift",
+    "possible_bilateral_drift": "Possible BILATERAL drift",
+    "drift_without_clear_pronation": "Drift without clear pronation",
+    "possible_pronation_without_drift": "Possible pronation without drift",
+    "no_significant_drift": "No significant drift"
+  },
+  "classificationSide": {
+    "possible_left_pronator_drift": "L",
+    "possible_right_pronator_drift": "R"
+  },
+  "normLabels": { "within": "Within range", "outside": "Outside context range", "no_reference": "No reference", "not_measured": "Not measured" },
+  "precedenceNote": "The source app classifies in a fixed precedence: unable to assess, then bilateral, left or right pronator drift, then drift without pronation, then pronation without drift, then no significant drift."
+}

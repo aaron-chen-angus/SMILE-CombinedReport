@@ -1,0 +1,27 @@
+{
+  "labels": { "within": "Within", "borderline": "Borderline", "flagged": "Flagged", "unable": "Unable to assess" },
+  "icons": { "within": "\u25CF", "borderline": "\u25B2", "flagged": "\u25A0", "unable": "\u25CB" },
+  "FA": { "unableQualityBelow": 60, "indicatorMap": { "green": "within", "amber": "borderline", "red": "flagged", "unable": "unable" } },
+  "SP": { "flaggedAtOrAbove": 50, "borderlineAtOrAbove": 25 },
+  "PLR": {
+    "anisocoriaBorderlineAboveMm": 1.0,
+    "anisocoriaRuleLabel": "dashboard rule",
+    "unableIndicators": ["insufficient"],
+    "flaggedIndicators": ["asymmetric"]
+  },
+  "PD": {
+    "unableClassifications": ["unable_to_assess"],
+    "unableQualities": ["low", "unable_to_assess"],
+    "flaggedClassifications": ["possible_left_pronator_drift", "possible_right_pronator_drift", "possible_bilateral_drift"],
+    "borderlineClassifications": ["drift_without_clear_pronation", "possible_pronation_without_drift"],
+    "withinClassifications": ["no_significant_drift"]
+  },
+  "synthesis": {
+    "suffix": "These are screening indicators. Interpret with clinical examination. If onset is sudden, call 995.",
+    "concordant": "face and arm findings are concordant on the patient's {side} side",
+    "discordant": "face and arm findings are on different sides (face {faceSide}, arm {armSide})",
+    "countSentence": "{flagged} of 4 tests flagged, {borderline} borderline.",
+    "noneFlagged": "No test was flagged.",
+    "sideNames": { "L": "LEFT", "R": "RIGHT" }
+  }
+}

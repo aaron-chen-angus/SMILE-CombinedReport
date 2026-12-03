@@ -1,0 +1,50 @@
+{
+  "version": "thr-prov-0.1",
+  "metrics": [
+    { "id": "R02", "name": "Commissure height difference (rest)", "phase": "P1", "unit": "mm", "dp": 1, "meaning": "Mouth corners at different heights at rest." },
+    { "id": "R03", "name": "Commissure midline distance difference (rest)", "phase": "P1", "unit": "mm", "dp": 1, "meaning": "Mouth corners at different distances from the midline at rest." },
+    { "id": "R04", "name": "Oral tilt angle (rest)", "phase": "P1", "unit": "\u00b0", "dp": 1, "meaning": "Tilt of the line joining the mouth corners." },
+    { "id": "R07", "name": "Palpebral fissure ratio (rest)", "phase": "P1", "unit": "ratio", "dp": 2, "meaning": "Eye opening, weaker side over stronger side." },
+    { "id": "R09", "name": "Brow height difference (rest)", "phase": "P1", "unit": "mm", "dp": 1, "meaning": "Eyebrows at different heights at rest." },
+    { "id": "R12", "name": "Cheek height difference (rest)", "phase": "P1", "unit": "mm", "dp": 1, "meaning": "Cheeks at different heights at rest." },
+    { "id": "B01", "name": "Brow excursion", "phase": "P2", "unit": "mm", "dp": 1, "meaning": "How far each eyebrow lifted." },
+    { "id": "B02", "name": "Brow excursion ratio", "phase": "P2", "unit": "ratio", "dp": 2, "meaning": "Weaker brow lift over stronger brow lift." },
+    { "id": "B03", "name": "Brow excursion difference", "phase": "P2", "unit": "mm", "dp": 1, "meaning": "Left minus right brow lift; the sign shows the weaker side." },
+    { "id": "E01", "name": "Closure residual gap", "phase": "P3", "unit": "mm", "dp": 1, "meaning": "Eye opening left during gentle closure." },
+    { "id": "E02", "name": "Closure completeness", "phase": "P3", "unit": "%", "dp": 0, "meaning": "How completely each eye closed." },
+    { "id": "E03", "name": "Closure completeness ratio", "phase": "P3", "unit": "ratio", "dp": 2, "meaning": "Weaker eye closure over stronger eye closure." },
+    { "id": "E05", "name": "Tight squeeze ratio", "phase": "P4", "unit": "ratio", "dp": 2, "meaning": "Strength of tight eye closure, weaker over stronger." },
+    { "id": "S01", "name": "Smile commissure excursion", "phase": "P5", "unit": "mm", "dp": 1, "meaning": "How far each mouth corner moved on smiling." },
+    { "id": "S02", "name": "Smile excursion ratio", "phase": "P5", "unit": "ratio", "dp": 2, "meaning": "Primary FAST-style metric: weaker corner movement over stronger." },
+    { "id": "S03", "name": "Smile excursion difference", "phase": "P5", "unit": "mm", "dp": 1, "meaning": "Left minus right corner movement; the sign shows the weaker side." },
+    { "id": "S07", "name": "Smile angle", "phase": "P5", "unit": "\u00b0", "dp": 1, "meaning": "Tilt of the mouth line at peak smile (crooked smile)." },
+    { "id": "S08", "name": "Commissure height difference at peak", "phase": "P5", "unit": "mm", "dp": 1, "meaning": "Mouth corner height difference at peak smile." },
+    { "id": "S13", "name": "Mouth midline shift at peak", "phase": "P5", "unit": "mm", "dp": 1, "meaning": "Mouth pulled toward the stronger side." },
+    { "id": "S14", "name": "Smile blendshape ratio", "phase": "P5", "unit": "ratio", "dp": 2, "meaning": "Model cross-check of the smile ratio." },
+    { "id": "P01", "name": "Pucker medial excursion", "phase": "P6", "unit": "mm", "dp": 1, "meaning": "How far each mouth corner moved inward on pursing." },
+    { "id": "P02", "name": "Pucker excursion ratio", "phase": "P6", "unit": "ratio", "dp": 2, "meaning": "Weaker pucker movement over stronger." },
+    { "id": "N01", "name": "Snarl lip elevation", "phase": "P7", "unit": "mm", "dp": 1, "meaning": "Upper lip lift on each side during a snarl." },
+    { "id": "N02", "name": "Snarl ratio", "phase": "P7", "unit": "ratio", "dp": 2, "meaning": "Weaker lip lift over stronger." }
+  ],
+  "procedures": [
+    { "id": "P1", "label": "P1 Rest", "metric": "R07", "ratioMetric": "R07", "unit": "mm", "border": 85, "sig": 75 },
+    { "id": "P2", "label": "P2 Brow raise", "metric": "B01", "ratioMetric": "B02", "unit": "mm", "border": 80, "sig": 60 },
+    { "id": "P3", "label": "P3 Gentle eye closure", "metric": "E02", "ratioMetric": "E03", "unit": "%", "border": 90, "sig": null },
+    { "id": "P4", "label": "P4 Tight eye closure", "metric": "E05", "ratioMetric": "E05", "unit": "", "border": 80, "sig": null },
+    { "id": "P5", "label": "P5 Smile (teeth)", "metric": "S01", "ratioMetric": "S02", "unit": "mm", "border": 80, "sig": 60 },
+    { "id": "P6", "label": "P6 Pucker", "metric": "P01", "ratioMetric": "P02", "unit": "mm", "border": 75, "sig": 55 },
+    { "id": "P7", "label": "P7 Snarl", "metric": "N01", "ratioMetric": "N02", "unit": "mm", "border": 75, "sig": null }
+  ],
+  "emotionClasses": [
+    { "key": "neutral", "label": "Neutral", "color": "#6b7a99" },
+    { "key": "happy", "label": "Happy", "color": "#00e676" },
+    { "key": "sad", "label": "Sad", "color": "#4d7cff" },
+    { "key": "angry", "label": "Angry", "color": "#ff3333" },
+    { "key": "fearful", "label": "Fearful", "color": "#b061ff" },
+    { "key": "disgusted", "label": "Disgusted", "color": "#9acd32" },
+    { "key": "surprised", "label": "Surprised", "color": "#7fe9ff" }
+  ],
+  "emotionOrder": ["neutral", "happy", "sad", "angry", "fearful", "disgusted", "surprised"],
+  "bands": { "border": 35, "sig": 60 },
+  "kpiBands": "SMILE-FAI: below 35 within; 35 to 59 borderline; 60 or above flagged (source app bands)."
+}

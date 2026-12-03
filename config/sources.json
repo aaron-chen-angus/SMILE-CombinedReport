@@ -1,0 +1,29 @@
+{
+  "FA": {
+    "label": "Facial Asymmetry", "sheetId": "1vKsR84I_hgEIY4fAL7YSY7LCcc9QwVaAj_y4M7XeD7M", "tab": "Results", "gid": null,
+    "nameColumn": "participant_name", "timestampColumns": ["M03_timestamp", "submitted_at"],
+    "signature": ["participant_name", "C03_SMILE_FAI"]
+  },
+  "SPS": {
+    "label": "Speech sessions", "sheetId": "1JVTT4_wByF--IdQxlPJt-akq82RAgJ61w9A021IJzLw", "tab": "sessions", "gid": null,
+    "nameColumn": "participant", "timestampColumns": ["recordedAt", "receivedAt"],
+    "signature": ["participant", "deviationIndex", "sessionId"]
+  },
+  "SPP": {
+    "label": "Speech parameters", "sheetId": "1JVTT4_wByF--IdQxlPJt-akq82RAgJ61w9A021IJzLw", "tab": "parameters", "gid": null,
+    "signature": ["sessionId", "parameter", "flag"]
+  },
+  "PLR": {
+    "label": "Pupillary Light Reflex", "sheetId": "10gcGeJ8XRWaDYqvwquj0uh13LYmArTBcVFUNhDJVFZo", "tab": null, "gid": 0,
+    "nameColumn": "name", "timestampColumns": ["testTakenAt", "createdAt"],
+    "signature": ["name", "asymmetryScore", "right_baselineMm"]
+  },
+  "PD": {
+    "label": "Pronator Drift", "sheetId": "1OOmyyNWHg40keKS8rl8SQt7aQxwX14MdXsYQGiEVStQ", "tab": "Results", "gid": null,
+    "nameColumn": "Participant Name", "timestampColumns": ["Test Date/Time", "Started At", "Exported At"],
+    "signature": ["Participant Name", "Overall Classification"]
+  },
+  "tests": ["FA", "SP", "PLR", "PD"],
+  "testLabels": { "FA": "Facial Asymmetry", "SP": "Speech Signal", "PLR": "Pupillary Light Reflex", "PD": "Pronator Drift" },
+  "chipLabels": { "FA": "FACE", "SP": "SPEECH", "PLR": "PUPILS", "PD": "ARM" }
+}

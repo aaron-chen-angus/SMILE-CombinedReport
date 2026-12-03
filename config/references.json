@@ -1,0 +1,20 @@
+{
+  "references": [
+    "Kothari RU, et al. Cincinnati Prehospital Stroke Scale: reproducibility and validity. Ann Emerg Med. 1999;33(4):373-378.",
+    "Kleindorfer DO, et al. 2021 Guideline for the Prevention of Stroke in Patients With Stroke and TIA. Stroke. 2021;52:e364-e467 (FAST / BE-FAST).",
+    "Brott T, et al. Measurements of acute cerebral infarction: a clinical examination scale (NIHSS). Stroke. 1989;20(7):864-870.",
+    "Ross BG, Fradet G, Nedzelski JM. Development of a sensitive clinical facial grading system (Sunnybrook). Otolaryngol Head Neck Surg. 1996;114(3):380-386.",
+    "House JW, Brackmann DE. Facial nerve grading system. Otolaryngol Head Neck Surg. 1985;93(2):146-147.",
+    "Guarin DL, et al. A machine learning approach for automated facial measurements in facial palsy (Emotrics). JAMA Facial Plast Surg. 2018;20(4):335-337.",
+    "Lugaresi C, et al. MediaPipe: a framework for building perception pipelines. arXiv:1906.08172. 2019.",
+    "Sapir S, et al. Formant centralization ratio: a proposal for a new acoustic measure of dysarthric speech. J Speech Lang Hear Res. 2010;53(1):114-125.",
+    "de Jong NH, Wempe T. Praat script to detect syllable nuclei and measure speech rate automatically. Behav Res Methods. 2009;41(2):385-390.",
+    "Awan SN, et al. Validation of the Cepstral Spectral Index of Dysphonia (CSID). Am J Speech Lang Pathol. 2010;19(2):175-187.",
+    "Boersma P. Accurate short-term analysis of the fundamental frequency and the harmonics-to-noise ratio of a sampled sound. Proc Inst Phonetic Sci. 1993;17:97-110.",
+    "Rudzicz F, Namasivayam AK, Wolff T. The TORGO database of acoustic and articulatory speech from speakers with dysarthria. Lang Resour Eval. 2012;46:523-541.",
+    "Larson MD, et al. Quantitative pupillometry in neurocritical care: normative values and clinical use. Neurocrit Care (see PLR DOCUMENTATION section 2.2 for the full list).",
+    "Pronator drift sign: Darcy P, Moughty AM. Images in clinical medicine. Pronator drift. N Engl J Med. 2013;369:e20.",
+    "SMILE source application documentation: smile-fa, speechsignal, pupil-plr-screener, pronator-drift-app (github.com/aaron-chen-angus)."
+  ],
+  "_note": "Reference list is merged from the four apps. Owner to verify each citation against the source READMEs before clinical use."
+}
